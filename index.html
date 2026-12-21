@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satyam Pundhir — AI-enabled Product Designer</title>
+<meta name="description" content="Satyam Pundhir is an AI-enabled product designer with 7+ years of experience who takes products end to end — research, UX/UI and production-ready front-end — for companies and founders.">
+<meta property="og:title" content="Satyam Pundhir — AI-enabled Product Designer">
+<meta property="og:description" content="Complex business. Simple product. End-to-end, production-ready design for companies and founders.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#06070D;color:#EEF0F7;font-family:"DM Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+a,button,[role="button"]{cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #C8F25C;outline-offset:3px;border-radius:999px}
+.case-link:focus-visible,.other:focus-visible,.thumb:focus-visible{border-radius:12px}
+button:disabled{cursor:default}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.case-view{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background-color:#06070D;animation:caseIn .45s cubic-bezier(.2,.7,.2,1)}
+.case-view[hidden]{display:none}
+.case-view.closing{animation:caseOut .32s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes caseOut{to{opacity:0;transform:scale(.985) translateY(10px)}}
+.case-view .case-body{animation:bodyIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes bodyIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.case .thumb img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.case .thumb:hover img,.case .thumb:focus-visible img{transform:scale(1.04)}
+.lead-wrap{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s ease}
+.lead-wrap[hidden]{display:none}
+.lead-wrap.open{opacity:1}
+.lead-card{width:min(620px,100%);max-height:calc(100vh - 40px);overflow-y:auto;overscroll-behavior:contain;border-radius:28px;background:#0D1022;border:1px solid rgba(200,242,92,.35);box-shadow:0 40px 120px -30px rgba(0,0,0,.8);padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:20px;transform:translateY(18px) scale(.98);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.lead-wrap.open .lead-card{transform:none}
+.lead-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lead-form .full{grid-column:1/-1}
+@media (max-width:560px){.lead-form{grid-template-columns:1fr}}
+.lead-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#C9CDDC}
+.lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:16px;font-weight:400;color:#EEF0F7;background:#0A0C18;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .2s ease,box-shadow .2s ease}
+.lead-form textarea{min-height:120px;resize:vertical}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:none;border-color:#C8F25C;box-shadow:0 0 0 3px rgba(200,242,92,.2)}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+@keyframes caseIn{from{opacity:0;transform:scale(.985) translateY(12px)}to{opacity:1;transform:none}}
+.case-shot{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:#0D1022}
+.case-step{transition:border-color .3s ease}
+.case-step:hover{border-color:rgba(200,242,92,.45) !important}
+@media (prefers-reduced-motion: reduce){.case-view{animation:none}}
+*{box-sizing:border-box}
+a{color:#C8F25C}a:hover{color:#E4FF9A}
+.disp{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.space{background-color:#06070D;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,.75) 50%,transparent 51%),radial-gradient(1px 1px at 141px 113px,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 87px 187px,rgba(200,215,255,.8) 50%,transparent 51%),radial-gradient(1px 1px at 201px 23px,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(1px 1px at 251px 231px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 311px 97px,rgba(255,240,220,.7) 50%,transparent 51%);background-size:340px 270px;background-attachment:fixed}
+
+/* ---------- flat layout (canvas, phones, motion off) ---------- */
+.nebula{position:absolute;left:0;right:0;top:0;height:900px;pointer-events:none;overflow:hidden;z-index:0}
+.far-planet,.hud-bottom,#warp{display:none}
+.stage{position:relative;z-index:1}
+.scene{position:relative;max-width:1280px;margin:0 auto;padding:56px 24px}
+#track{height:0}
+
+/* ---------- immersive 3D flight ---------- */
+.immersive .nebula{position:fixed;inset:0;height:auto}
+.immersive #warp{display:block;position:fixed;inset:0;pointer-events:none;z-index:0}
+.immersive .stage{position:fixed;inset:0;z-index:1;perspective:1000px;perspective-origin:50% 46%;overflow:hidden}
+.immersive .scene{position:absolute;left:50%;top:calc(50% + 24px);width:min(1180px,calc(100vw - 180px));max-width:none;margin:0;padding:0;will-change:transform,opacity,filter;transform:translate(-50%,-50%);transform-origin:50% 50%}
+.immersive .far-planet{display:block;position:fixed;right:-12vw;bottom:-30vh;width:60vw;height:60vw;max-width:900px;max-height:900px;border-radius:50%;pointer-events:none;z-index:0;background:#2A2F8F;box-shadow:inset -60px -40px 120px rgba(0,0,0,.65),0 0 160px 20px rgba(80,90,255,.25);opacity:.55;will-change:transform}
+#shipcv{display:none}
+.immersive #shipcv{display:block;position:fixed;inset:0;z-index:44;pointer-events:none}
+.immersive .scene{top:calc(50% - 34px)}
+.immersive .stage{cursor:crosshair}
+.immersive .hud-bottom{display:flex;position:fixed;left:24px;bottom:24px;z-index:46}
+.immersive .scene .glass{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+
+.btn{transition:transform .25s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease,border-color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary:hover{background:#E4FF9A !important;color:#06070D !important;box-shadow:0 0 0 6px rgba(200,242,92,.15),0 12px 30px -10px rgba(200,242,92,.6)}
+.btn-ghost:hover{border-color:#EEF0F7 !important;background:rgba(255,255,255,.08) !important;color:#EEF0F7 !important}
+.chip{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.chip:hover{border-color:#EEF0F7 !important}
+.case .thumb{transition:box-shadow .6s ease}
+.case:hover .thumb{box-shadow:0 30px 80px -30px rgba(120,140,255,.55)}
+.case .arrow{transition:transform .3s ease}
+.case:hover .arrow{transform:translateX(6px)}
+.case-link{color:#EEF0F7;text-decoration:none;border-bottom:2px solid #C8F25C;padding-bottom:2px}
+.case-link:hover{color:#C8F25C}
+.tile{transition:border-color .35s ease,background-color .35s ease}
+.tile:hover{border-color:rgba(200,242,92,.5) !important;background:rgba(255,255,255,.06) !important}
+.other{transition:background-color .3s ease,color .3s ease}
+.other:hover{background:#C8F25C !important;color:#06070D !important}
+.other:hover .other-arrow{transform:rotate(-45deg)}
+.other-arrow{transition:transform .3s ease}
+.marquee-track{animation:marquee 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.orbit{animation:spin 26s linear infinite}
+.float-a{animation:floaty 6s ease-in-out infinite}
+.float-b{animation:floaty 7s ease-in-out -2s infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.orbit-rev{animation:spin 40s linear infinite reverse}
+.counter{animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,242,92,.6)}100%{box-shadow:0 0 0 12px rgba(200,242,92,0)}}
+.bob{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.swap{animation:swapIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero-word{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(50%) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:#C8F25C;transform-origin:left;transform:scaleX(0);z-index:60;display:none}
+@supports (animation-timeline: scroll()){
+.progress{display:block;animation:prog linear both;animation-timeline:scroll(root)}
+@keyframes prog{to{transform:scaleX(1)}}
+}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:44px;padding:0 6px;color:#A3A8BD;text-decoration:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em}
+.rail .lbl{opacity:0;transform:translateX(8px);transition:opacity .25s ease,transform .25s ease;padding:4px 8px;border-radius:6px;background:rgba(10,12,22,.85)}
+.rail a:hover .lbl,.rail a[aria-current="location"] .lbl{opacity:1;transform:none}
+.rail .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid #A3A8BD;transition:all .3s ease;flex:none}
+.rail a:hover{color:#EEF0F7}
+.rail a[aria-current="location"]{color:#C8F25C}
+.rail a[aria-current="location"] .dot{background:#C8F25C;border-color:#C8F25C;box-shadow:0 0 12px rgba(200,242,92,.8);transform:scale(1.3)}
+@media (max-width: 820px){
+.rail{top:auto;bottom:12px;right:50%;transform:translateX(50%);flex-direction:row;background:rgba(10,12,22,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;max-width:calc(100% - 24px);overflow-x:auto}
+.rail a{padding:0 10px;justify-content:center}
+.rail .lbl{opacity:1;transform:none;background:none;padding:0}
+.rail .dot{display:none}
+.hud{display:none !important}
+}
+@media (prefers-reduced-motion: reduce){
+.marquee-track,.orbit,.orbit-rev,.counter,.float-a,.float-b,.pulse,.hero-word,.swap,.bob{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app" class="space" style="color: #EEF0F7; min-height: 600px; overflow-x: clip; position: relative">
+<canvas id="warp" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true">
+<div style="position: absolute; width: 640px; height: 640px; left: -220px; top: -160px; border-radius: 50%; background: #3B3FD1; opacity: .26; filter: blur(120px)"></div>
+<div style="position: absolute; width: 520px; height: 520px; right: -160px; top: 360px; border-radius: 50%; background: #0E7490; opacity: .28; filter: blur(120px)"></div>
+</div>
+<div class="far-planet" id="far-planet" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- HEADER / HUD -->
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(6,7,13,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08)">
+<nav aria-label="Primary" style="max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="#launch" class="disp" aria-label="Satyam Pundhir, back to top" style="display: flex; align-items: center; gap: 12px; color: #EEF0F7; text-decoration: none; font-weight: 600; font-size: 15px">
+<svg width="98" height="30" viewBox="0 0 75 23" aria-hidden="true" style="display: block; flex: none" xmlns="http://www.w3.org/2000/svg"><path stroke="#ffffff" d="M64.5 2.5v20H.5v-20z" fill="none"></path><path fill="#ffffff" d="M10.898 10.455a1.6 1.6 0 0 0-.644-1.16q-.571-.43-1.436-.43-.609 0-1.074.209-.46.209-.724.58-.26.366-.26.835 0 .344.15.605.148.26.4.447.256.183.562.316.311.132.627.221l.92.264q.418.116.835.294.418.18.763.452.35.27.558.66.213.389.213.934 0 .699-.362 1.257t-1.04.886q-.677.324-1.623.324-.891 0-1.547-.294a2.5 2.5 0 0 1-1.031-.822q-.375-.525-.422-1.215h.818q.042.516.34.874.3.357.776.545a3 3 0 0 0 1.066.184q.65 0 1.159-.218.51-.221.801-.614.294-.396.294-.92 0-.443-.23-.741a1.8 1.8 0 0 0-.644-.508 5.7 5.7 0 0 0-.95-.362l-1.044-.307q-1.027-.306-1.594-.848-.566-.54-.566-1.38 0-.703.375-1.236a2.5 2.5 0 0 1 1.022-.835 3.4 3.4 0 0 1 1.453-.303q.815 0 1.44.298.627.299.994.823.37.519.396 1.185zM13.718 17h-.835l3.175-8.727h.852L20.086 17h-.835l-2.736-7.692h-.06zm.602-3.345h4.33v.716h-4.33zm5.713-4.666v-.716h6.328v.716h-2.765V17h-.797V8.989zm7.304-.716h.92l2.587 4.142h.077l2.587-4.142h.92l-3.15 4.947V17h-.792v-3.78zM35.047 17h-.835l3.174-8.727h.853L41.413 17h-.835l-2.736-7.692h-.06zm.6-3.345h4.33v.716h-4.33zm7.262-5.382h.92l3.167 7.602h.076l3.167-7.602h.92V17h-.75V9.956h-.068L47.396 17h-.724l-2.945-7.044h-.068V17h-.75z"></path><path fill="url(#sp-ux-grad)" d="M55 0h20v14H55z"></path><path fill="#1E1E1E" d="m67.577 3.273 1.76 2.974h.068L72.916 0H75l-4.406 7.636L73.317 12h-2.123l-1.79-2.979h-.067L67.547 12h-2.114l2.732-4.364-2.68-4.363z"></path><path fill="#1E1E1E" d="M62.483 3.273h1.845V8.94q0 .956-.456 1.67-.451.717-1.265 1.117-.814.397-1.897.397-1.086 0-1.9-.397a3.05 3.05 0 0 1-1.266-1.116q-.45-.717-.451-1.67V3.272h1.845v5.51q0 .498.217.886.222.388.622.61.4.22.933.221.538 0 .934-.222.4-.22.618-.609.22-.388.221-.886z"></path><defs><linearGradient gradientUnits="userSpaceOnUse" y2="-13.762" x2="90.833" y1="9.257" x1="62.37" id="sp-ux-grad"><stop stop-color="#8DBCBC"></stop><stop stop-color="#3FFFFF" offset="1"></stop></linearGradient></defs></svg>
+</a>
+<div class="hud mono" aria-live="polite" style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .1em; color: #A3A8BD">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #7DD3FC; box-shadow: 0 0 10px #7DD3FC"></span>
+<span>SECTOR <span id="hud-num">01</span> / 05</span>
+<span id="hud-name" style="color: #EEF0F7">LAUNCH</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<button type="button" class="btn btn-ghost mono" id="motion-btn" aria-pressed="true" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #EEF0F7; font-size: 12px; letter-spacing: .06em; cursor: pointer">3D FLIGHT: ON</button>
+<a class="btn btn-primary" href="#contact" data-lead style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #C8F25C; color: #06070D; text-decoration: none; font-weight: 600; font-size: 15px">Let's talk</a>
+</div>
+</nav>
+</header>
+
+<!-- QUICK NAV -->
+<nav aria-label="Quick navigation">
+<ul class="rail">
+<li><a href="#launch" data-nav="launch" aria-current="location"><span class="lbl">Launch</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="#work" data-nav="work" aria-current="false"><span class="lbl">Work</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="#process" data-nav="process" aria-current="false"><span class="lbl">How it works</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="#why" data-nav="why" aria-current="false"><span class="lbl">Why me</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="#contact" data-nav="contact" aria-current="false"><span class="lbl">Contact</span><span class="dot" aria-hidden="true"></span></a></li>
+</ul>
+</nav>
+
+<!-- FLIGHT HUD -->
+<div class="hud-bottom mono" aria-hidden="true" style="flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(6,7,13,.6); font-size: 11px; letter-spacing: .12em; color: #A3A8BD; min-width: 170px">
+<span style="display: flex; justify-content: space-between; gap: 12px">VELOCITY <span id="hud-speed" style="color: #C8F25C">0.00 c</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px">DISTANCE <span id="hud-dist" style="color: #EEF0F7">0 ly</span></span>
+<span style="display: block; height: 3px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden"><span id="hud-bar" style="display: block; height: 100%; width: 0%; background: #7DD3FC"></span></span>
+<span style="color: #8A90A6; letter-spacing: .1em">CLICK EMPTY SPACE TO FIRE</span>
+</div>
+
+<!-- SPACESHIP (3D, drawn live) -->
+<canvas id="shipcv" aria-hidden="true"></canvas>
+
+<main class="space">
+<div class="stage" id="stage">
+
+<!-- SCENE: HERO -->
+<section class="scene" id="launch" data-sector="launch">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-size: 14px; font-weight: 500">
+<span class="pulse" style="width: 9px; height: 9px; border-radius: 50%; background: #C8F25C"></span>
+Taking on new projects · Full-time &amp; freelance
+</span>
+<span class="mono" style="font-size: 12px; letter-spacing: .08em; color: #A3A8BD">AI-ENABLED PRODUCT DESIGNER · INDIA · REMOTE</span>
+</div>
+<h1 class="disp" style="margin: 0; font-size: clamp(38px, 5.2vw, 74px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance">
+<span class="hero-word">Complex</span> <span class="hero-word" style="animation-delay: .08s">business.</span><br>
+<span class="hero-word" style="animation-delay: .25s; color: #C8F25C">Simple</span> <span class="hero-word" style="animation-delay: .33s; color: #C8F25C">product.</span>
+</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9CDDC; max-width: 620px; text-wrap: pretty">Hi, I'm Satyam — an AI-enabled product designer with 7+ years of experience. I take your product end to end: research, UX, UI and production-ready front-end. You get one accountable owner and designs that ship, not just screens.</p>
+
+<div class="glass" style="display: flex; flex-direction: column; gap: 16px; padding: 18px; border-radius: 22px; background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12); max-width: 640px">
+<div role="group" aria-label="What brings you here?" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.06); align-self: flex-start">
+<button type="button" class="chip" id="tab-rec">I'm hiring a designer</button>
+<button type="button" class="chip" id="tab-biz">I'm a founder with a product to ship</button>
+</div>
+<div id="panel-rec">
+<div class="swap" style="display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #DADDE8">
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="mono" style="color: #7DD3FC">→</span>Owns the product end to end: research, UX/UI, testing and front-end</li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="mono" style="color: #7DD3FC">→</span>Google UX Design Professional Certificate (2022)</li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="mono" style="color: #7DD3FC">→</span>Uses AI to move faster on research, prototypes and code — without cutting corners</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-primary" href="assets/resume.pdf" data-resume="" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #C8F25C; color: #06070D; text-decoration: none; font-weight: 600; font-size: 16px">Download resume
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"></path><path d="m6 11 6 6 6-6"></path><path d="M5 20h14"></path></svg></a>
+<a class="btn btn-ghost" href="#work" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #EEF0F7; text-decoration: none; font-weight: 600; font-size: 16px">See my work</a>
+</div>
+</div>
+</div>
+<div id="panel-biz" hidden>
+<div class="swap" style="display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #DADDE8">
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="mono" style="color: #7DD3FC">→</span>One owner from brief to launch — fewer handoffs, fewer delays</li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="mono" style="color: #7DD3FC">→</span>Production-ready designs and front-end your developers can ship as-is</li>
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="mono" style="color: #7DD3FC">→</span>AI-accelerated prototypes, tested with real users before you build</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-primary" href="mailto:satyampundhir@gmail.com?subject=New%20project%20enquiry" data-lead style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #C8F25C; color: #06070D; text-decoration: none; font-weight: 600; font-size: 16px">Start a project
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+<a class="btn btn-ghost" href="#process" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #EEF0F7; text-decoration: none; font-weight: 600; font-size: 16px">How it works</a>
+</div>
+</div>
+</div>
+</div>
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #A3A8BD; display: flex; align-items: center; gap: 10px">
+<svg class="bob" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+SCROLL TO FLY TO MY WORK
+</span>
+</div>
+
+<div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center; padding: 24px 0">
+<div style="position: relative; width: 100%; max-width: 420px; height: 640px; display: flex; justify-content: center; align-items: flex-end">
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: -10px; width: 280px; height: 44px; margin-left: -140px; border-radius: 50%; background: rgba(91,103,255,.4); filter: blur(20px)"></div>
+<img src="assets/portrait.webp" alt="Satyam Pundhir" style="position: relative; height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 24px 40px rgba(0,0,0,.55))">
+<div class="float-a" style="position: absolute; left: -6%; top: 56%; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #F4F6FB; color: #06070D; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); white-space: nowrap">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B3FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"></path></svg>
+<span style="display: flex; flex-direction: column"><strong style="font-size: 14px">Google-certified</strong><span style="font-size: 12px; color: #4A4F66">UX Designer · 2022</span></span>
+</div>
+<div class="float-b" style="position: absolute; right: -2%; top: 16%; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 14px; background: #C8F25C; color: #06070D; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); white-space: nowrap">
+<span class="mono" style="font-size: 13px; font-weight: 500">Design → Prod</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCENE: PROOF -->
+<section class="scene" aria-label="At a glance" data-sector="launch">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; overflow: hidden">
+<div style="background: #0B0D18; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<span class="disp" style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em; color: #C8F25C">7+ years</span>
+<span style="font-size: 15px; color: #A3A8BD">building digital products</span>
+</div>
+<div style="background: #0B0D18; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<span class="disp" style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em">Prod-ready</span>
+<span style="font-size: 15px; color: #A3A8BD">designs that ship as working code</span>
+</div>
+<div style="background: #0B0D18; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<span class="disp" style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em">End-to-end</span>
+<span style="font-size: 15px; color: #A3A8BD">one owner, from brief to launch</span>
+</div>
+<div style="background: #0B0D18; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<span class="disp" style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em">AI-enabled</span>
+<span style="font-size: 15px; color: #A3A8BD">faster research, prototypes and builds</span>
+</div>
+</div>
+<div class="marquee" aria-label="Skills" style="border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: rgba(13,16,34,.85); overflow: hidden; padding: 16px 0">
+<div class="marquee-track disp" style="display: flex; gap: 32px; width: max-content; font-size: 18px; font-weight: 500; white-space: nowrap; color: #DADDE8">
+<span>User research</span><span style="color: #C8F25C">✦</span><span>AI-assisted prototyping</span><span style="color: #C8F25C">✦</span><span>UX/UI design</span><span style="color: #C8F25C">✦</span><span>Wireframes &amp; prototypes</span><span style="color: #C8F25C">✦</span><span>Usability testing</span><span style="color: #C8F25C">✦</span><span>Production-ready front-end</span><span style="color: #C8F25C">✦</span><span>WordPress</span><span style="color: #C8F25C">✦</span><span>Business dashboards</span><span style="color: #C8F25C">✦</span><span>Power BI</span><span style="color: #C8F25C">✦</span><span>Zoho Creator</span><span style="color: #C8F25C">✦</span><span>Information architecture</span><span style="color: #C8F25C">✦</span>
+<span aria-hidden="true">User research</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">AI-assisted prototyping</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">UX/UI design</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">Wireframes &amp; prototypes</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">Usability testing</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">Production-ready front-end</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">WordPress</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">Business dashboards</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">Power BI</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">Zoho Creator</span><span aria-hidden="true" style="color: #C8F25C">✦</span><span aria-hidden="true">Information architecture</span><span aria-hidden="true" style="color: #C8F25C">✦</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCENE: PROJECT CAROUSEL -->
+<section class="scene" id="work" data-sector="work" aria-roledescription="carousel" aria-label="Projects">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0; flex: 1 1 520px">
+<span class="mono" style="font-size: 12px; color: #7DD3FC; letter-spacing: .14em">SECTOR 02 — SELECTED WORK</span>
+<h2 class="disp" style="margin: 0; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600">Real problems, solved <span style="color: #C8F25C">simply.</span></h2>
+<div role="group" aria-label="Filter projects" id="filters" style="display: flex; flex-wrap: wrap; gap: 8px">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+<span class="mono" aria-live="polite" id="slide-label" style="font-size: 12px; letter-spacing: .12em; color: #A3A8BD"></span>
+<div style="display: flex; align-items: center; gap: 10px">
+<span class="mono" style="font-size: 11px; letter-spacing: .12em; color: #8A90A6">SWIPE OR USE ARROWS</span>
+<button type="button" class="btn btn-ghost" id="prev-btn" aria-label="Previous project">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<button type="button" class="btn btn-primary" id="next-btn" aria-label="Next project">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+</button>
+</div>
+</div>
+</div>
+<div class="car-viewport" id="car-viewport" style="overflow: hidden; touch-action: pan-y; cursor: grab; border-radius: 28px">
+<div class="car-track" id="car-track" style="position: relative; display: flex; gap: 24px; will-change: transform">
+
+</div>
+</div>
+<div role="group" aria-label="Choose project" id="dots" style="display: flex; justify-content: center; gap: 2px">
+</div>
+</div>
+</section>
+
+<!-- SCENE: MORE WORK -->
+<section class="scene" aria-label="More work" data-sector="work">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 28px; background: rgba(13,16,34,.82); border: 1px solid rgba(255,255,255,.1)">
+<span class="mono" style="font-size: 12px; color: #A3A8BD; letter-spacing: .14em">ALSO IN MY TOOLKIT</span>
+<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.2)">
+<a class="other" href="https://www.behance.net/gallery/121542745/Graphic-Design" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 16px; border-bottom: 1px solid rgba(255,255,255,.2); color: #EEF0F7; text-decoration: none">
+<span class="disp" style="font-size: clamp(22px, 3vw, 36px); font-weight: 500; letter-spacing: -0.02em">Graphic design</span>
+<span style="display: flex; align-items: center; gap: 16px"><span class="mono" style="font-size: 12px">BEHANCE</span><svg class="other-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+</a>
+<a class="other" href="https://www.behance.net/gallery/108650355/Motion-graphics-and-Video-editing" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 16px; border-bottom: 1px solid rgba(255,255,255,.2); color: #EEF0F7; text-decoration: none">
+<span class="disp" style="font-size: clamp(22px, 3vw, 36px); font-weight: 500; letter-spacing: -0.02em">Motion graphics &amp; video</span>
+<span style="display: flex; align-items: center; gap: 16px"><span class="mono" style="font-size: 12px">BEHANCE</span><svg class="other-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+</a>
+<a class="other" href="https://www.behance.net/gallery/89657663/Product-Design-portfolio" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 16px; border-bottom: 1px solid rgba(255,255,255,.2); color: #EEF0F7; text-decoration: none">
+<span class="disp" style="font-size: clamp(22px, 3vw, 36px); font-weight: 500; letter-spacing: -0.02em">Physical product design</span>
+<span style="display: flex; align-items: center; gap: 16px"><span class="mono" style="font-size: 12px">BEHANCE</span><svg class="other-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- SCENE: PROCESS -->
+<section class="scene" id="process" data-sector="process">
+<div style="display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<span class="mono" style="font-size: 12px; color: #7DD3FC; letter-spacing: .14em">SECTOR 03 — HOW IT WORKS</span>
+<h2 class="disp" style="margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600">From brief to production, in four clear steps.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #A3A8BD">I own every step, and AI speeds up each one — so you see progress in days, not weeks.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<li class="tile" style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 22px; background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12)">
+<span class="mono" style="font-size: 12px; color: #C8F25C; letter-spacing: .1em">STEP 01</span>
+<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Listen &amp; understand</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9CDDC">Goals, users and what isn't working — with AI-assisted research to get to insights faster.</p>
+</li>
+<li class="tile" style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 22px; background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12)">
+<span class="mono" style="font-size: 12px; color: #C8F25C; letter-spacing: .1em">STEP 02</span>
+<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Map it out</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9CDDC">Pages, screens and user journeys, mapped so nothing feels confusing.</p>
+</li>
+<li class="tile" style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 22px; background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12)">
+<span class="mono" style="font-size: 12px; color: #C8F25C; letter-spacing: .1em">STEP 03</span>
+<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Design &amp; test</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9CDDC">High-fidelity UI and clickable prototypes, tested with real people before anything is built.</p>
+</li>
+<li class="tile" style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 22px; background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12)">
+<span class="mono" style="font-size: 12px; color: #C8F25C; letter-spacing: .1em">STEP 04</span>
+<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Ship to production</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9CDDC">Production-ready front-end, or dev-ready specs your team can ship as-is. I stay on until it's live.</p>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 4px">
+<span style="font-size: 16px; color: #C9CDDC">Have a product to ship?</span>
+<a class="btn btn-primary" href="mailto:satyampundhir@gmail.com?subject=New%20project%20enquiry" data-lead style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #C8F25C; color: #06070D; text-decoration: none; font-weight: 600; font-size: 15px">Start a project<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+<a class="btn btn-ghost" href="#work" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #EEF0F7; text-decoration: none; font-weight: 600; font-size: 15px">See my work</a>
+</div>
+</div>
+</section>
+
+<!-- SCENE: WHY -->
+<section class="scene" id="why" data-sector="why">
+<div style="display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 800px">
+<span class="mono" style="font-size: 12px; color: #7DD3FC; letter-spacing: .14em">SECTOR 04 — WHY WORK WITH ME</span>
+<h2 class="disp" style="margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600">One designer, <span style="color: #C8F25C">end-to-end ownership.</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px">
+<div class="tile" style="background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<span class="mono" style="font-size: 12px; letter-spacing: .12em; color: #C8F25C">FOR COMPANIES &amp; HIRING TEAMS</span>
+<h3 class="disp" style="margin: 0; font-size: 23px; font-weight: 600; line-height: 1.25">A designer who owns outcomes, not just screens.</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; color: #C9CDDC">
+<li style="display: flex; gap: 12px"><span style="color: #C8F25C">✓</span>Decisions backed by research and user testing</li>
+<li style="display: flex; gap: 12px"><span style="color: #C8F25C">✓</span>Production-ready designs — I understand the code, so nothing gets lost in handoff</li>
+<li style="display: flex; gap: 12px"><span style="color: #C8F25C">✓</span>AI-enabled workflow: faster research, prototyping and iteration</li>
+</ul>
+</div>
+<div class="tile" style="background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<span class="mono" style="font-size: 12px; letter-spacing: .12em; color: #C8F25C">FOR FOUNDERS</span>
+<h3 class="disp" style="margin: 0; font-size: 23px; font-weight: 600; line-height: 1.25">From idea to a live product, with one accountable owner.</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; color: #C9CDDC">
+<li style="display: flex; gap: 12px"><span style="color: #C8F25C">✓</span>Research, design and front-end in one place — fewer people to manage</li>
+<li style="display: flex; gap: 12px"><span style="color: #C8F25C">✓</span>Prod-ready designs your developers can build without guesswork</li>
+<li style="display: flex; gap: 12px"><span style="color: #C8F25C">✓</span>End-to-end responsibility — I stay on the project until it ships</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCENE: TESTIMONIALS -->
+<section class="scene" aria-label="What people say" data-sector="why">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<span class="mono" style="font-size: 12px; color: #A3A8BD; letter-spacing: .14em">TRANSMISSIONS RECEIVED</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px">
+<figure style="margin: 0; border-radius: 24px; padding: 32px; background: rgba(13,16,34,.85); border: 1px dashed rgba(255,255,255,.3); display: flex; flex-direction: column; gap: 24px">
+<blockquote class="disp" style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 400; color: #EEF0F7">“[A short quote from a manager or teammate about working with you.]”</blockquote>
+<figcaption style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #1C2040"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">[Name]</strong><span style="font-size: 14px; color: #A3A8BD">[Role, Company]</span></span>
+</figcaption>
+</figure>
+<figure style="margin: 0; border-radius: 24px; padding: 32px; background: rgba(13,16,34,.85); border: 1px dashed rgba(255,255,255,.3); display: flex; flex-direction: column; gap: 24px">
+<blockquote class="disp" style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 400; color: #EEF0F7">“[A short quote from a client about the result of a project.]”</blockquote>
+<figcaption style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #1C2040"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">[Name]</strong><span style="font-size: 14px; color: #A3A8BD">[Role, Business]</span></span>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- SCENE: CONTACT -->
+<section class="scene" id="contact" data-sector="contact">
+<div style="border-radius: 36px; background: #0D1022; border: 1px solid rgba(200,242,92,.35); padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; gap: 28px; position: relative; overflow: hidden; box-shadow: 0 0 120px -40px rgba(200,242,92,.35)">
+<div aria-hidden="true" style="position: absolute; right: -180px; bottom: -260px; width: 560px; height: 560px; border-radius: 50%; background: #3B3FD1; opacity: .45; filter: blur(30px)"></div>
+<div aria-hidden="true" style="position: absolute; right: -240px; bottom: -120px; width: 680px; height: 180px; border-radius: 50%; border: 1px solid rgba(200,242,92,.45); transform: rotate(-14deg)"></div>
+<span class="mono" style="position: relative; font-size: 12px; letter-spacing: .14em; color: #C8F25C">SECTOR 05 — FINAL DESTINATION</span>
+<h2 class="disp" style="position: relative; margin: 0; font-size: clamp(32px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; max-width: 900px">Have a product to ship? Let's make it real.</h2>
+<p style="position: relative; margin: 0; font-size: 19px; line-height: 1.6; max-width: 620px; color: #C9CDDC">Tell me about your project or role. Send a quick brief or email me. I'll reply within 24 hours with next steps.</p>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-primary" href="mailto:satyampundhir@gmail.com?subject=New%20project%20enquiry" data-lead style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #C8F25C; color: #06070D; text-decoration: none; font-weight: 600; font-size: 17px">Send a project brief<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+<a class="btn btn-ghost" href="mailto:satyampundhir@gmail.com?subject=Hello%20Satyam" style="display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 999px; color: #EEF0F7; border: 1px solid rgba(255,255,255,.35); text-decoration: none; font-weight: 600; font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Email me</a>
+<button type="button" class="btn btn-ghost" id="copy-btn" style="display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 999px; background: transparent; color: #EEF0F7; border: 1px solid rgba(255,255,255,.35); font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+<span aria-live="polite" id="copy-label">Copy email</span>
+</button>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 22px">
+<a href="tel:+918447476554" style="color: #EEF0F7; text-decoration: none; display: flex; flex-direction: column; gap: 4px; min-height: 44px"><span class="mono" style="font-size: 11px; letter-spacing: .12em; color: #A3A8BD">PHONE</span><span style="font-size: 18px; font-weight: 600">+91 844 74 76 554</span></a>
+<a href="https://www.linkedin.com/in/satyampundhir/" style="color: #EEF0F7; text-decoration: none; display: flex; flex-direction: column; gap: 4px; min-height: 44px"><span class="mono" style="font-size: 11px; letter-spacing: .12em; color: #A3A8BD">LINKEDIN</span><span style="font-size: 18px; font-weight: 600">in/satyampundhir ↗</span></a>
+<a href="assets/resume.pdf" data-resume="" style="color: #EEF0F7; text-decoration: none; display: flex; flex-direction: column; gap: 4px; min-height: 44px"><span class="mono" style="font-size: 11px; letter-spacing: .12em; color: #A3A8BD">RESUME</span><span style="font-size: 18px; font-weight: 600">Download PDF ↓</span></a>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #A3A8BD">
+<span>© 2026 Satyam Pundhir · AI-enabled Product Designer</span>
+<a href="#launch" style="color: #EEF0F7; font-weight: 600">Back to launch ↑</a>
+</div>
+</div>
+</section>
+
+</div>
+<div class="lead-wrap" id="lead" hidden>
+<div class="lead-card" role="dialog" aria-modal="true" aria-labelledby="lead-title" tabindex="-1">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="mono" style="font-size: 11px; letter-spacing: .14em; color: #C8F25C">PROJECT BRIEF</span><h2 id="lead-title" class="disp" style="margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -0.02em">Tell me what you're building</h2><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9CDDC">I'll reply within 24 hours. Prefer email? <a href="mailto:satyampundhir@gmail.com" style="color: #C8F25C">satyampundhir@gmail.com</a></p></div>
+<button type="button" data-lead-close aria-label="Close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #EEF0F7; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+<form class="lead-form" id="lead-form" name="lead" method="POST" action="/" data-netlify="true" netlify-honeypot="company-site">
+<input type="hidden" name="form-name" value="lead">
+<p class="hp"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+<label>Your name *<input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
+<label>Email *<input type="email" name="email" required autocomplete="email" placeholder="jane@company.com"></label>
+<label>Company<input name="company" autocomplete="organization" placeholder="Company or startup"></label>
+<label>I'm looking to<select name="intent"><option>Hire for a design project</option><option>Hire a full-time designer</option><option>Get a design audit</option><option>Just say hello</option></select></label>
+<label class="full">Budget (optional)<select name="budget"><option value="">Prefer not to say</option><option>Under ₹1L / $1.5k</option><option>₹1–3L / $1.5–4k</option><option>₹3–8L / $4–10k</option><option>₹8L+ / $10k+</option></select></label>
+<label class="full">Project details *<textarea name="message" required placeholder="What are you building, who is it for, and when do you need it?"></textarea></label>
+<div class="full" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<button type="submit" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #C8F25C; color: #06070D; border: 0; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Send brief</button>
+<span id="lead-status" role="status" aria-live="polite" style="font-size: 14px; color: #A3A8BD"></span>
+</div>
+</form>
+</div>
+</div>
+<div id="track" aria-hidden="true"></div>
+</main>
+<div id="case" class="case-view space" role="dialog" aria-modal="true" aria-labelledby="case-title" tabindex="-1" hidden></div>
+</div>
+<script src="story-render.js"></script>
+<script src="projects.js"></script>
+<script>
+
+/* ---------- tiny runtime: replaces the design editor's template engine ---------- */
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(o) { Object.assign(this.state, o); sync(); if (this.componentDidUpdate) this.componentDidUpdate(); }
+  forceUpdate() { sync(); }
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { audience: null, filter: 'all', slide: 0, copied: false, active: 'launch', motionOn: true, immersive: false };
+    this.cam = 0; this.mx = 0; this.boost = 0; this.on = false;
+  }
+  componentDidMount() {
+    var self = this;
+    this.onScroll = function () {
+      if (!self.on) { self.updateActiveFlat(); return; }
+      clearTimeout(self.snapT);
+      self.snapT = setTimeout(function () { self.snap(); }, 200);
+    };
+    this.onResize = function () { self.refresh(); };
+    this.onMouse = function (e) { self.mx = (e.clientX / window.innerWidth) * 2 - 1; };
+    this.onClick = function (e) {
+      if (performance.now() - (self.suppressClick || 0) < 350) { e.preventDefault(); e.stopPropagation(); return; }
+      if (window.__caseOpen || !self.on || !e.target || !e.target.closest) return;
+      if (!e.target.closest('a, button, input, select, textarea, label, summary, [role="button"], #car-viewport')) { self.fire(e.clientX, e.clientY); return; }
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      var scene = target && target.closest ? target.closest('.scene') : null;
+      if (!scene) return;
+      var idx = self.scenes.indexOf(scene);
+      if (idx < 0) return;
+      e.preventDefault();
+      self.flyTo(idx);
+    };
+    this.onFocus = function (e) {
+      if (!self.on || !e.target || !e.target.closest) return;
+      var scene = e.target.closest('.scene');
+      var idx = scene ? self.scenes.indexOf(scene) : -1;
+      if (idx >= 0 && Math.abs(idx - self.cam) > 0.3) self.flyTo(idx);
+    };
+    this.onWheel = function (e) {
+      if (e.ctrlKey || window.__caseOpen) return;
+      /* normalise line/page wheel modes (Firefox, some mice) to pixels */
+      var mult = e.deltaMode === 1 ? 40 : (e.deltaMode === 2 ? window.innerHeight : 1);
+      var dX = e.deltaX * mult, dY = e.deltaY * mult;
+      var now = performance.now();
+      var inCar = e.target && e.target.closest && e.target.closest('#car-viewport');
+      if (inCar && Math.abs(dX) > Math.abs(dY) * 1.3) {
+        e.preventDefault();
+        var hGap = now - (self.lastHWheel || 0);
+        self.lastHWheel = now;
+        if (hGap > 220) { self.hUsed = false; self.hacc = 0; }
+        if (self.hUsed) return;
+        self.hacc = (self.hacc || 0) + dX;
+        if (Math.abs(self.hacc) > 30) { self.hUsed = true; self.hAt = now; self.goSlide(self.state.slide + (self.hacc > 0 ? 1 : -1)); self.hacc = 0; }
+        return;
+      }
+      if (!self.on) return;
+      e.preventDefault();
+      var gap = now - (self.lastWheel || 0);
+      self.lastWheel = now;
+      /* one gesture = one stop: a new gesture needs the wheel to go quiet first AND the flight to have landed;
+         anything arriving mid-flight (trackpad momentum, a fast wheel spin) is absorbed into the current gesture */
+      if (gap > 220) { self.gestureUsed = false; self.wacc = 0; }
+      if (self.gestureUsed) return;
+      if (now < (self.lockUntil || 0)) { self.gestureUsed = true; return; }
+      self.wacc = (self.wacc || 0) + dY;
+      if (Math.abs(self.wacc) >= 20) {
+        var dir = self.wacc > 0 ? 1 : -1;
+        self.gestureUsed = true; self.wacc = 0;
+        self.flyTo((self.idx || 0) + dir);
+      }
+    };
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('mousemove', this.onMouse, { passive: true });
+    document.addEventListener('click', this.onClick);
+    document.addEventListener('focusin', this.onFocus);
+    this.t = setTimeout(function () { self.refresh(); }, 80);
+  }
+  componentDidUpdate() {
+    var self = this;
+    this.applyCarousel(true);
+    clearTimeout(this.ut);
+    this.ut = setTimeout(function () { self.refresh(); }, 30);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('wheel', this.onWheel);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('mousemove', this.onMouse);
+    document.removeEventListener('click', this.onClick);
+    document.removeEventListener('focusin', this.onFocus);
+    clearTimeout(this.t); clearTimeout(this.ut); clearTimeout(this.ct); clearTimeout(this.snapT); clearTimeout(this.qT);
+    this.stopLoop();
+  }
+  canImmerse() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return this.props.motion !== false && this.state.motionOn && !reduce &&
+      window.innerWidth >= 900 && window.innerHeight >= 560 && window.innerHeight < 1600;
+  }
+  stepLen() { return window.innerHeight * 0.95; }
+  refresh() {
+    this.applyCarousel(false);
+    var on = this.canImmerse();
+    if (on !== this.state.immersive) { this.setState({ immersive: on }); }
+    this.scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+    var track = document.getElementById('track');
+    var vh = window.innerHeight, vw = window.innerWidth;
+    if (on && this.state.immersive) {
+      this.on = true;
+      if (track) track.style.height = ((this.scenes.length - 1) * this.stepLen() + vh) + 'px';
+      this.scenes.forEach(function (el) {
+        var h = el.offsetHeight || 1, w = el.offsetWidth || 1;
+        el._fit = Math.min(1, (vh - 300) / h, (vw - 120) / w);
+      });
+      if (!this.looping) { this.cam = (window.scrollY || 0) / this.stepLen(); this.idx = Math.round(this.cam); }
+      this.startLoop();
+    } else {
+      this.on = false;
+      if (track) track.style.height = '0px';
+      this.stopLoop();
+      this.scenes.forEach(function (el) {
+        el.style.transform = ''; el.style.opacity = ''; el.style.filter = '';
+        el.style.visibility = ''; el.style.pointerEvents = ''; el.style.zIndex = '';
+      });
+      this.updateActiveFlat();
+    }
+  }
+  goSlide(i) {
+    var n = this.projCount || 1;
+    i = Math.max(0, Math.min(n - 1, i));
+    this.boost = 12;
+    if (i !== this.state.slide) this.setState({ slide: i }); else this.applyCarousel(true);
+  }
+  applyCarousel(animate) {
+    var track = document.getElementById('car-track');
+    if (!track) return;
+    var slides = track.querySelectorAll('.car-slide');
+    if (!slides.length) return;
+    var i = Math.max(0, Math.min(slides.length - 1, this.state.slide || 0));
+    var dx = this.dragDX || 0;
+    if ((i === 0 && dx > 0) || (i === slides.length - 1 && dx < 0)) dx *= 0.35;
+    track.style.transition = animate === false ? 'none' : 'transform .6s cubic-bezier(.2,.7,.2,1)';
+    track.style.transform = 'translate3d(' + (-slides[i].offsetLeft + dx).toFixed(1) + 'px,0,0)';
+    for (var j = 0; j < slides.length; j++) {
+      var on = j === i;
+      slides[j].style.opacity = on ? '1' : '0.32';
+      slides[j].style.transform = on ? 'none' : 'scale(.95)';
+      if (on) slides[j].removeAttribute('inert'); else slides[j].setAttribute('inert', '');
+      slides[j].setAttribute('aria-hidden', on ? 'false' : 'true');
+    }
+  }
+  flyTo(idx) {
+    var n = (this.scenes || []).length;
+    idx = Math.max(0, Math.min(n - 1, idx));
+    this.idx = idx;
+    this.boost = 40;
+    this.lockUntil = performance.now() + 950;
+    window.scrollTo({ top: idx * this.stepLen(), behavior: 'smooth' });
+  }
+  queueMove(dir) {
+    /* a scroll made mid-flight is remembered and runs as soon as the current flight lands */
+    var self = this;
+    this.pendingDir = dir;
+    clearTimeout(this.qT);
+    this.qT = setTimeout(function () {
+      var d = self.pendingDir; self.pendingDir = 0;
+      if (d && self.on) self.flyTo((self.idx || 0) + d);
+    }, Math.max(0, (this.lockUntil || 0) - performance.now()) + 20);
+  }
+  snap() {
+    /* one scroll = one stop: any nudge past 12% goes on to the next stop, less springs back */
+    if (!this.on || performance.now() < (this.lockUntil || 0)) return;
+    var L = this.stepLen(), t = (window.scrollY || 0) / L, cur = this.idx || 0, n = cur;
+    if (t > cur + 0.03) n = Math.max(cur + 1, Math.round(t));
+    else if (t < cur - 0.03) n = Math.min(cur - 1, Math.round(t));
+    if (Math.abs(t - n) > 0.01 || n !== cur) this.flyTo(n);
+  }
+  updateActiveFlat() {
+    var ids = ['launch', 'work', 'process', 'why', 'contact'];
+    var vh = window.innerHeight, act = 'launch';
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < vh * 0.45) act = id;
+    });
+    if (act !== this.state.active) this.setState({ active: act });
+  }
+  startLoop() {
+    if (this.looping) return;
+    this.looping = true;
+    var self = this;
+    var cv = document.getElementById('warp');
+    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+    var stars = [];
+    function reset(s, init) { s.x = (Math.random() - 0.5) * 2; s.y = (Math.random() - 0.5) * 2; s.z = init ? Math.random() * 0.95 + 0.05 : 1; s.pz = s.z; }
+    var N = Math.min(460, Math.floor(window.innerWidth * window.innerHeight / 3400));
+    for (var i = 0; i < N; i++) { var s0 = {}; reset(s0, true); stars.push(s0); }
+    var lastW = 0, lastH = 0;
+    var scv = document.getElementById('shipcv');
+    var sctx = scv && scv.getContext ? scv.getContext('2d') : null;
+    var sW = 0, sH = 0;
+    var planet = document.getElementById('far-planet');
+    var stage = document.getElementById('stage');
+    var hs = document.getElementById('hud-speed'), hd = document.getElementById('hud-dist'), hb = document.getElementById('hud-bar');
+    var D = 1500;
+    var lastT = performance.now();
+    function frame(now) {
+      if (!self.looping) return;
+      now = now || performance.now();
+      var dt = Math.min(64, Math.max(1, now - lastT)); lastT = now;
+      var w = window.innerWidth, h = window.innerHeight;
+      var L = self.stepLen();
+      var target = (window.scrollY || 0) / L;
+      var prev = self.cam;
+      self.cam += (target - self.cam) * (1 - Math.pow(1 - 0.075, dt / 16.667));
+      if (Math.abs(target - self.cam) < 0.0005) self.cam = target;
+      var vel = self.cam - prev;
+      var speed = Math.min(1, Math.abs(vel) * 18 + (self.boost > 0 ? 0.6 : 0));
+      if (self.boost > 0) self.boost--;
+      var c = self.cam;
+      var n = self.scenes.length;
+
+      /* scenes: fly out of the distance, through focus, past the camera */
+      var nearest = 0, best = 99;
+      for (var k = 0; k < n; k++) {
+        var el = self.scenes[k];
+        var d = k - c;
+        if (Math.abs(d) < best) { best = Math.abs(d); nearest = k; }
+        if (d > 0.72 || d < -0.45) {
+          if (el.style.visibility !== 'hidden') { el.style.visibility = 'hidden'; el.style.pointerEvents = 'none'; }
+          continue;
+        }
+        var fit = el._fit || 1;
+        var z, o, b;
+        if (d >= 0) {
+          /* next stop stays hidden until the current one is flying out */
+          z = -d * D;
+          var e = Math.max(0, Math.min(1, (0.72 - d) / 0.62));
+          o = e * e * (3 - 2 * e);
+          b = d < 0.08 ? 0 : Math.min(4, Math.round(d * 6));
+        } else {
+          var q = -d;
+          z = Math.min(q * D * 0.9, 850);
+          o = Math.max(0, 1 - q * 2.6);
+          b = Math.min(5, Math.round(q * 12));
+        }
+        var side = (k % 2 ? 1 : -1);
+        var x = d > 0 ? side * d * 90 : side * d * -60;
+        var y = d > 0 ? -d * 30 : 0;
+        el.style.visibility = 'visible';
+        el.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) scale(' + fit.toFixed(3) + ')';
+        el.style.opacity = o.toFixed(3);
+        var fl = b >= 1 ? 'blur(' + b + 'px)' : 'none';
+        if (el._fl !== fl) { el.style.filter = fl; el._fl = fl; }
+        el.style.zIndex = String(1000 - Math.round(d * 100));
+        el.style.pointerEvents = Math.abs(d) < 0.3 ? 'auto' : 'none';
+      }
+      var sector = self.scenes[nearest] ? self.scenes[nearest].getAttribute('data-sector') : 'launch';
+      if (sector && sector !== self.state.active) self.setState({ active: sector });
+
+      /* steering: mouse nudges the view */
+      if (stage) stage.style.perspectiveOrigin = (50 + self.mx * 4).toFixed(2) + '% 46%';
+
+      /* far planet slowly grows as you travel */
+      if (planet) planet.style.transform = 'translate(' + (-c * 6).toFixed(1) + 'px,' + (-c * 4).toFixed(1) + 'px) scale(' + (0.7 + c * 0.05).toFixed(3) + ')';
+
+      /* 3D spaceship */
+      if (sctx) {
+        if (w !== sW || h !== sH) {
+          var sd = Math.min(2, window.devicePixelRatio || 1);
+          scv.width = w * sd; scv.height = h * sd; scv.style.width = w + 'px'; scv.style.height = h + 'px';
+          sctx.setTransform(sd, 0, 0, sd, 0, 0); sW = w; sH = h;
+        }
+        self.drawShip(sctx, w, h, c, n, vel, speed);
+      }
+
+      /* HUD */
+      if (hs) hs.textContent = (0.08 + speed * 0.9).toFixed(2) + ' c';
+      if (hd) hd.textContent = Math.round(c * 1240).toLocaleString() + ' ly';
+      if (hb) hb.style.width = (n > 1 ? (c / (n - 1)) * 100 : 0).toFixed(1) + '%';
+
+      /* warp stars */
+      if (ctx) {
+        if (w !== lastW || h !== lastH) {
+          var dpr = Math.min(2, window.devicePixelRatio || 1);
+          cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = 'round';
+          lastW = w; lastH = h;
+        }
+        var cx = w * (0.5 - self.mx * 0.04), cy = h * 0.46, kk = Math.max(w, h) * 0.5;
+        var v = 0.0012 + speed * 0.035;
+        ctx.clearRect(0, 0, w, h);
+        for (var j = 0; j < stars.length; j++) {
+          var st = stars[j];
+          st.pz = st.z; st.z -= v;
+          if (st.z <= 0.03) { reset(st, false); continue; }
+          var sx = cx + (st.x / st.z) * kk, sy = cy + (st.y / st.z) * kk;
+          var px = cx + (st.x / st.pz) * kk, py = cy + (st.y / st.pz) * kk;
+          if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) { reset(st, false); continue; }
+          var a = Math.min(1, (1 - st.z) * 1.3);
+          ctx.strokeStyle = 'rgba(220,228,255,' + a.toFixed(3) + ')';
+          ctx.lineWidth = Math.max(0.7, (1 - st.z) * 2.4);
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sx + 0.01, sy); ctx.stroke();
+        }
+      }
+      self.raf = requestAnimationFrame(frame);
+    }
+    frame();
+  }
+  fire(x, y) {
+    if (!this.bullets) this.bullets = [];
+    var g = this.guns || [[window.innerWidth / 2, window.innerHeight * 0.85]];
+    this.gunSide = (this.gunSide || 0) ^ 1;
+    var src = g[this.gunSide % g.length];
+    this.bullets.push({ sx: src[0], sy: src[1], ex: x, ey: y, t0: performance.now() });
+    if (this.bullets.length > 24) this.bullets.shift();
+    this.recoil = 1;
+  }
+  clayNoise(ctx) {
+    if (this.noisePat) return this.noisePat;
+    var nc = document.createElement('canvas');
+    nc.width = 64; nc.height = 64;
+    var nx = nc.getContext('2d'), img = nx.createImageData(64, 64);
+    for (var i = 0; i < img.data.length; i += 4) {
+      var v = Math.random() * 255;
+      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    nx.putImageData(img, 0, 0);
+    this.noisePat = ctx.createPattern(nc, 'repeat');
+    return this.noisePat;
+  }
+  shipPose(k) {
+    /* always facing forward; each stop parks it left or right, nearer or farther */
+    var P = [
+      { x: 0.58, y: 0.8, s: 1.05 },
+      { x: -0.48, y: 0.7, s: 0.62 },
+      { x: 0.2, y: 0.86, s: 1.2 },
+      { x: 0.76, y: 0.7, s: 0.6 },
+      { x: -0.42, y: 0.84, s: 1.0 },
+      { x: -0.5, y: 0.68, s: 0.55 },
+      { x: 0.46, y: 0.83, s: 0.95 }
+    ];
+    return P[k % P.length];
+  }
+  drawShip(ctx, w, h, c, n, vel, speed) {
+    var now = performance.now(), time = now / 1000;
+    var ease = function (t) { return t * t * (3 - 2 * t); };
+    this.recoil = (this.recoil || 0) * 0.86;
+    var k = Math.max(0, Math.min(n - 1, Math.floor(c))), t = ease(Math.max(0, Math.min(1, c - k)));
+    var A = this.shipPose(k), B = this.shipPose(Math.min(n - 1, k + 1));
+    var px = A.x + (B.x - A.x) * t, py = A.y + (B.y - A.y) * t, ps = A.s + (B.s - A.s) * t;
+    var sx = w / 2 + px * (w / 2) + this.mx * 24;
+    var dx = sx - (this.lastShipX == null ? sx : this.lastShipX);
+    this.lastShipX = sx;
+    this.bankS = (this.bankS || 0) + ((Math.max(-14, Math.min(14, dx * 0.9)) - this.mx * 4) - (this.bankS || 0)) * 0.08;
+    var sy = h / 2 + py * (h / 2) + Math.sin(time * 1.3) * 2 + this.recoil * 3;
+    var u = Math.min(w, h) / 34 * ps;
+    var roll = this.bankS * Math.PI / 180;
+    var lx = -0.35, ly = -0.45; /* light from upper-left */
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(roll);
+    ctx.globalAlpha = 0.72 + 0.28 * Math.min(1, ps);
+
+    function blob(x, y, rx, ry, c1, c2, c3) {
+      var g = ctx.createRadialGradient(x + lx * rx, y + ly * ry, Math.min(rx, ry) * 0.08, x, y, Math.max(rx, ry) * 1.05);
+      g.addColorStop(0, c1); g.addColorStop(0.55, c2); g.addColorStop(1, c3);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    function capsule(x1, y1, x2, y2, wd, top, bot) {
+      var g = ctx.createLinearGradient(0, Math.min(y1, y2) - wd / 2, 0, Math.max(y1, y2) + wd / 2);
+      g.addColorStop(0, top); g.addColorStop(1, bot);
+      ctx.strokeStyle = g; ctx.lineWidth = wd; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,236,222,0.35)'; ctx.lineWidth = wd * 0.22;
+      ctx.beginPath(); ctx.moveTo(x1, y1 - wd * 0.22); ctx.lineTo(x2, y2 - wd * 0.22); ctx.stroke();
+    }
+
+    function rr(x, y, wd, ht, rad) {
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y); ctx.lineTo(x + wd - rad, y); ctx.quadraticCurveTo(x + wd, y, x + wd, y + rad);
+      ctx.lineTo(x + wd, y + ht - rad); ctx.quadraticCurveTo(x + wd, y + ht, x + wd - rad, y + ht);
+      ctx.lineTo(x + rad, y + ht); ctx.quadraticCurveTo(x, y + ht, x, y + ht - rad);
+      ctx.lineTo(x, y + rad); ctx.quadraticCurveTo(x, y, x + rad, y); ctx.closePath();
+    }
+    function vgrad(y1, y2, c1, c2) { var g = ctx.createLinearGradient(0, y1, 0, y2); g.addColorStop(0, c1); g.addColorStop(1, c2); return g; }
+    function thruster(x, y, r, glow) {
+      blob(x, y, r, r, '#E6E0D7', '#B3ABA0', '#7E766C');
+      blob(x, y, r * 0.72, r * 0.72, '#5A524B', '#3B3531', '#2A2522');
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r * 0.62);
+      g.addColorStop(0, 'rgba(255,240,222,' + (0.95 * glow).toFixed(2) + ')');
+      g.addColorStop(0.55, 'rgba(232,135,95,' + (0.75 * glow).toFixed(2) + ')');
+      g.addColorStop(1, 'rgba(232,135,95,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 0.62, 0, Math.PI * 2); ctx.fill();
+    }
+    var flick = 0.85 + Math.random() * 0.15, thrust = 0.75 + speed * 0.6;
+
+    /* soft contact shadow */
+    var sh = ctx.createRadialGradient(0, u * 1.75, 0, 0, u * 1.75, u * 3.2);
+    sh.addColorStop(0, 'rgba(0,0,0,0.35)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, u * 1.75, u * 3.2, u * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+
+    /* isometric view: we see the hull's flank that faces the centre of the screen, plus its top */
+    var av = Math.max(-0.75, Math.min(0.75, -px * 0.9 - this.mx * 0.15));
+    var ox = av * 1.45 * u, oy = -0.62 * u;
+    function lerpC(c1, c2, t2) {
+      var a1 = parseInt(c1.slice(1), 16), a2 = parseInt(c2.slice(1), 16);
+      var r1 = Math.round(((a1 >> 16) & 255) * (1 - t2) + ((a2 >> 16) & 255) * t2);
+      var g1 = Math.round(((a1 >> 8) & 255) * (1 - t2) + ((a2 >> 8) & 255) * t2);
+      var b1 = Math.round((a1 & 255) * (1 - t2) + (a2 & 255) * t2);
+      return 'rgb(' + r1 + ',' + g1 + ',' + b1 + ')';
+    }
+    function silhouette(dx2, dy2, sc) {
+      /* canopy + block outline, scaled around the block centre */
+      ctx.save();
+      ctx.translate(dx2, dy2 + u * 0.27);
+      ctx.scale(sc, sc);
+      ctx.translate(0, -u * 0.27);
+      ctx.beginPath();
+      ctx.moveTo(-u * 1.45, -u * 0.25);
+      ctx.bezierCurveTo(-u * 1.3, -u * 1.15, u * 1.3, -u * 1.15, u * 1.45, -u * 0.25);
+      ctx.closePath(); ctx.fill();
+      rr(-u * 1.55, -u * 0.48, u * 3.1, u * 1.5, u * 0.34); ctx.fill();
+      [-1, 1].forEach(function (sd) { ctx.beginPath(); ctx.arc(sd * u * 1.68, u * 0.2, u * 0.4, 0, Math.PI * 2); ctx.fill(); });
+      ctx.beginPath(); ctx.ellipse(u * 0.62, -u * 0.72, u * 0.28, u * 0.26, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    /* body depth: lofted layers from the far (front) end to the near (rear) end */
+    ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = u * 0.7; ctx.shadowOffsetY = u * 0.25;
+    ctx.fillStyle = '#8A8277';
+    silhouette(ox, oy, 0.7);
+    ctx.shadowColor = 'transparent';
+    var LAY = 14;
+    for (var li = 1; li <= LAY; li++) {
+      var f = li / LAY;
+      var fe = 1 - Math.pow(1 - f, 1.6);
+      ctx.fillStyle = lerpC('#A0988D', '#C4BDB2', f);
+      silhouette(ox * (1 - fe), oy * (1 - fe), 0.7 + 0.3 * fe);
+    }
+    /* top ridge highlight along the canopy */
+    ctx.strokeStyle = 'rgba(255,250,240,0.35)'; ctx.lineWidth = u * 0.06; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -u * 0.92); ctx.lineTo(ox * 0.95, oy * 0.95 - u * 0.92 * 0.7 + u * 0.27 * 0.3); ctx.stroke();
+
+    ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = u * 0.5; ctx.shadowOffsetY = u * 0.2;
+    ctx.lineJoin = 'round';
+    /* swept wings sit mid-hull, so they shift partway toward the far end; near wing reads longer */
+    [-1, 1].forEach(function (sd) {
+      var wx = ox * 0.4, wy = oy * 0.4;
+      var reach = 1 + sd * av * 0.18;
+      ctx.beginPath();
+      ctx.moveTo(wx + sd * u * 1.5, wy - u * 0.1);
+      ctx.lineTo(wx + sd * u * 3.15 * reach, wy - u * 0.5);
+      ctx.lineTo(wx + sd * u * 3.3 * reach, wy - u * 0.32);
+      ctx.lineTo(wx + sd * u * 1.6, wy + u * 0.38);
+      ctx.closePath();
+      ctx.fillStyle = vgrad(wy - u * 0.5, wy + u * 0.4, '#E2DCD3', '#A49C91');
+      ctx.fill();
+      ctx.strokeStyle = '#C9C2B8'; ctx.lineWidth = u * 0.16; ctx.stroke();
+    });
+    this.wingTips = [[ox * 0.4 - u * 3.2 * (1 - av * 0.18), oy * 0.4 - u * 0.4], [ox * 0.4 + u * 3.2 * (1 + av * 0.18), oy * 0.4 - u * 0.4]];
+    ctx.shadowColor = 'transparent';
+    /* near (rear) face */
+    ctx.beginPath();
+    ctx.moveTo(-u * 1.45, -u * 0.25);
+    ctx.bezierCurveTo(-u * 1.3, -u * 1.15, u * 1.3, -u * 1.15, u * 1.45, -u * 0.25);
+    ctx.closePath();
+    ctx.fillStyle = vgrad(-u * 1.0, -u * 0.2, '#EDE8E0', '#B2AA9F');
+    ctx.fill();
+    rr(-u * 1.55, -u * 0.48, u * 3.1, u * 1.5, u * 0.34);
+    ctx.fillStyle = vgrad(-u * 0.48, u * 1.02, '#DCD5CB', '#958D82');
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    rr(-u * 1.47, -u * 0.41, u * 2.94, u * 1.36, u * 0.3);
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = u * 0.045; ctx.stroke();
+    /* panel lines */
+    ctx.strokeStyle = 'rgba(70,60,52,0.28)'; ctx.lineWidth = Math.max(1, u * 0.03);
+    [-0.82, 0.82].forEach(function (px2) {
+      ctx.beginPath(); ctx.moveTo(px2 * u, -u * 0.36); ctx.lineTo(px2 * u, u * 0.92); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.moveTo(-u * 1.4, -u * 0.22); ctx.lineTo(u * 1.4, -u * 0.22); ctx.stroke();
+    /* side fuel cylinders, seen end-on */
+    ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = u * 0.4; ctx.shadowOffsetY = u * 0.15;
+    [-1, 1].forEach(function (sd) { thruster(sd * u * 1.68, u * 0.2, u * 0.4, 0.35 * flick); });
+    /* top tank */
+    blob(u * 0.62, -u * 0.72, u * 0.28, u * 0.26, '#EFEAE3', '#BDB5AA', '#857D72');
+    blob(u * 0.62, -u * 0.72, u * 0.13, u * 0.12, '#5A524B', '#3B3531', '#2A2522');
+    ctx.shadowColor = 'transparent';
+    /* main thrusters */
+    thruster(-u * 0.42, u * 0.22, u * 0.36, flick);
+    thruster(u * 0.42, u * 0.22, u * 0.36, flick);
+    /* vent grille */
+    ctx.fillStyle = 'rgba(52,45,40,0.55)';
+    for (var gi = 0; gi < 4; gi++) { rr(-u * 0.48, u * (0.66 + gi * 0.075), u * 0.96, u * 0.035, u * 0.017); ctx.fill(); }
+    /* engine wash toward the viewer */
+    [-1, 1].forEach(function (sd) {
+      var gx = sd * u * 0.42, gy = u * 0.3;
+      var g = ctx.createRadialGradient(gx, gy, 0, gx, gy, u * 0.55 * thrust);
+      g.addColorStop(0, 'rgba(255,226,200,' + (0.35 * flick).toFixed(2) + ')'); g.addColorStop(1, 'rgba(232,135,95,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gx, gy, u * 0.55 * thrust, 0, Math.PI * 2); ctx.fill();
+    });
+    /* clay grain */
+    ctx.globalCompositeOperation = 'source-atop';
+    ctx.globalAlpha = 0.07;
+    ctx.fillStyle = this.clayNoise(ctx);
+    ctx.fillRect(-u * 3.6, -u * 2.2, u * 7.2, u * 4.4);
+    ctx.restore();
+
+    /* gun points for bullets (wingtip pods) */
+    var cr = Math.cos(roll), sr = Math.sin(roll);
+    var wt = this.wingTips || [[-u * 3.2, -u * 0.4], [u * 3.2, -u * 0.4]];
+    this.guns = wt.map(function (q) { return [sx + q[0] * cr - q[1] * sr, sy + q[0] * sr + q[1] * cr]; });
+
+    /* bullets */
+    var bl = this.bullets || [];
+    for (var i = bl.length - 1; i >= 0; i--) {
+      var bu = bl[i], tt = (now - bu.t0) / 650;
+      if (tt >= 1.45) { bl.splice(i, 1); continue; }
+      if (tt < 1) {
+        var e1 = 1 - Math.pow(1 - tt, 2.2), e0 = 1 - Math.pow(1 - Math.max(0, tt - 0.08), 2.2);
+        var x1 = bu.sx + (bu.ex - bu.sx) * e1, y1 = bu.sy + (bu.ey - bu.sy) * e1;
+        var x0 = bu.sx + (bu.ex - bu.sx) * e0, y0 = bu.sy + (bu.ey - bu.sy) * e0;
+        var sz = 3.2 * (1 - tt) + 0.8;
+        ctx.strokeStyle = 'rgba(244,226,208,' + (0.75 * (1 - tt * 0.5)).toFixed(3) + ')';
+        ctx.lineWidth = sz; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        ctx.fillStyle = 'rgba(217,119,87,0.35)';
+        ctx.beginPath(); ctx.arc(x1, y1, sz * 2.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        var k3 = (tt - 1) / 0.45;
+        ctx.strokeStyle = 'rgba(244,226,208,' + (0.5 * (1 - k3)).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(bu.ex, bu.ey, 3 + k3 * 14, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+  }
+  stopLoop() {
+    this.looping = false;
+    if (this.raf) cancelAnimationFrame(this.raf);
+    var cv = document.getElementById('warp');
+    if (cv && cv.getContext) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+    var sc = document.getElementById('shipcv');
+    if (sc && sc.getContext) sc.getContext('2d').clearRect(0, 0, sc.width, sc.height);
+  }
+  renderVals() {
+    var self = this;
+    var audience = this.state.audience || this.props.audience || 'recruiter';
+    var tab = function (on) {
+      return 'min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; ' +
+        (on ? 'background: #EEF0F7; color: #06070D;' : 'background: transparent; color: #C9CDDC;');
+    };
+    var sectors = [
+      { id: 'launch', label: 'Launch', name: 'LAUNCH' },
+      { id: 'work', label: 'Work', name: 'SELECTED WORK' },
+      { id: 'process', label: 'How it works', name: 'HOW IT WORKS' },
+      { id: 'why', label: 'Why me', name: 'WHY WORK WITH ME' },
+      { id: 'contact', label: 'Contact', name: 'LET’S TALK' }
+    ];
+    var activeIdx = 0;
+    var navItems = sectors.map(function (s, i) {
+      if (s.id === self.state.active) activeIdx = i;
+      return { href: '#' + s.id, label: s.label, current: s.id === self.state.active ? 'location' : 'false' };
+    });
+    var all = (window.PROJECTS || []).map(function (p, i) { var slug = p.slug || ('project-' + (i + 1)); return Object.assign({ id: slug, skills: [], color: '#5B67FF', device: 'desktop', category: 'web' }, p, { slug: slug, cat: p.category || 'web', href: '#case/' + slug, cta: 'View case study' }); });
+    var filterDefs = [
+      { id: 'all', label: 'All work' },
+      { id: 'platform', label: 'Platforms' },
+      { id: 'dashboard', label: 'Dashboards' },
+      { id: 'mobile', label: 'Mobile apps' },
+      { id: 'web', label: 'Websites' }
+    ];
+    var filters = filterDefs.map(function (f) {
+      var on = self.state.filter === f.id;
+      return {
+        label: f.label, active: on,
+        pick: function () { self.boost = 30; self.setState({ filter: f.id, slide: 0 }); },
+        style: 'min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; border: 1px solid ' +
+          (on ? '#EEF0F7; background: #EEF0F7; color: #06070D;' : 'rgba(255,255,255,.25); background: rgba(13,16,34,.85); color: #EEF0F7;')
+      };
+    });
+    var heights = [40, 62, 48, 78, 56, 88, 70, 94, 66];
+    var shown = all.filter(function (p) { return self.state.filter === 'all' || p.cat === self.state.filter; });
+    var projects = shown.map(function (p) {
+      var t = p.color;
+      var n = all.indexOf(p) + 1;
+      return Object.assign({}, p, {
+        num: 'MISSION ' + (n < 10 ? '0' : '') + n + ' / ' + (all.length < 10 ? '0' : '') + all.length,
+        coord: 'SECTOR 02.' + n,
+        isPhone: p.device === 'phone',
+        isDesktop: p.device === 'desktop',
+        ariaLabel: 'Open ' + p.title,
+        planetStyle: 'position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -140px; bottom: -330px; background: ' + t + '; box-shadow: 0 0 120px 10px ' + t + '; opacity: .85',
+        ringStyle: 'position: absolute; width: 760px; height: 150px; border-radius: 50%; right: -260px; bottom: -10px; border: 1px solid ' + t + '; opacity: .55; transform: rotate(-12deg)',
+        accentBlock: 'height: 80px; border-radius: 12px; background: ' + t,
+        accentTile: 'height: 54px; border-radius: 8px; background: ' + t,
+        bars: heights.map(function (h, k) {
+          return { style: 'flex: 1; height: ' + h + '%; border-radius: 4px 4px 0 0; background: ' + (k === 7 ? t : '#1C2040') };
+        })
+      });
+    });
+    var count = projects.length;
+    this.projCount = count;
+    var slide = Math.max(0, Math.min(count - 1, this.state.slide || 0));
+    var cur = projects[slide];
+    var arrowBtn = function (primary, off) {
+      return 'width: 48px; height: 48px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: ' + (off ? 'default' : 'pointer') + '; opacity: ' + (off ? '0.35' : '1') + '; ' +
+        (primary ? 'border: 0; background: #C8F25C; color: #06070D;' : 'border: 1px solid rgba(255,255,255,.3); background: rgba(13,16,34,.85); color: #EEF0F7;');
+    };
+    var dots = projects.map(function (p, i) {
+      var on = i === slide;
+      return {
+        label: 'Show ' + p.title, current: on ? 'true' : 'false',
+        go: function () { self.goSlide(i); },
+        bar: 'display: block; height: 4px; border-radius: 2px; transition: all .3s ease; width: ' + (on ? '24px' : '10px') + '; background: ' + (on ? '#C8F25C' : 'rgba(255,255,255,.3)')
+      };
+    });
+    var dragStart = function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      self.dragX0 = e.clientX; self.dragY0 = e.clientY; self.dragDX = 0; self.dragMoved = false;
+      var move = function (ev) {
+        var dx = ev.clientX - self.dragX0, dy = ev.clientY - self.dragY0;
+        if (!self.dragMoved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) self.dragMoved = true;
+        if (self.dragMoved) { self.dragDX = dx; self.applyCarousel(false); }
+      };
+      var up = function () {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        var dx = self.dragDX; self.dragDX = 0;
+        if (self.dragMoved) {
+          self.suppressClick = performance.now();
+          if (dx < -60) { self.goSlide(self.state.slide + 1); return; }
+          if (dx > 60) { self.goSlide(self.state.slide - 1); return; }
+        }
+        self.applyCarousel(true);
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    };
+    var motionOn = this.state.motionOn && this.props.motion !== false;
+    return {
+      allProjects: all,
+      slideLabel: cur ? (cur.num + ' · ' + cur.kind.toUpperCase()) : '',
+      dots: dots,
+      atStart: slide <= 0,
+      atEnd: slide >= count - 1,
+      prevStyle: arrowBtn(false, slide <= 0),
+      nextStyle: arrowBtn(true, slide >= count - 1),
+      prevSlide: function () { self.goSlide(self.state.slide - 1); },
+      nextSlide: function () { self.goSlide(self.state.slide + 1); },
+      dragStart: dragStart,
+      rootClass: 'space' + (this.state.immersive ? ' immersive' : ''),
+      hudNum: '0' + (activeIdx + 1),
+      hudName: sectors[activeIdx].name,
+      navItems: navItems,
+      motionOn: motionOn,
+      motionLabel: motionOn ? '3D FLIGHT: ON' : '3D FLIGHT: OFF',
+      toggleMotion: function () { self.setState({ motionOn: !self.state.motionOn }); },
+      isRecruiter: audience === 'recruiter',
+      isBusiness: audience === 'business',
+      showRecruiter: function () { self.setState({ audience: 'recruiter' }); },
+      showBusiness: function () { self.setState({ audience: 'business' }); },
+      tabRecruiterStyle: tab(audience === 'recruiter'),
+      tabBusinessStyle: tab(audience === 'business'),
+      filters: filters,
+      projects: projects,
+      copyLabel: this.state.copied ? 'Copied!' : 'Copy email',
+      copyEmail: function () {
+        try { if (navigator.clipboard) navigator.clipboard.writeText('satyampundhir@gmail.com'); } catch (e) {}
+        self.setState({ copied: true });
+        clearTimeout(self.ct);
+        self.ct = setTimeout(function () { self.setState({ copied: false }); }, 1800);
+      }
+    };
+  }
+}
+function slideHTML(p) {
+  return `<div class="car-slide" style="flex: 0 0 88%; min-width: 0; transition: opacity .5s ease, transform .5s ease; transform-origin: 0 50%"><article class="case" style="display: flex; flex-wrap: wrap; gap: 44px; align-items: center">
+<a href="${p.href}" class="thumb" draggable="false" aria-label="${esc(p.ariaLabel)}" style="flex: 1.3 1 480px; min-width: 0; position: relative; height: 380px; border-radius: 28px; background: #0D1022; border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none">
+<div aria-hidden="true" style="${p.planetStyle}"></div>
+<div aria-hidden="true" style="${p.ringStyle}"></div>
+${p.image ? `<img src="${p.image}" alt="" decoding="async" onerror="this.remove()" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${p.thumbPos || "50% 50%"}; z-index: 2">` : ""}${(p.isPhone ? `
+<div style="position: relative; display: flex; gap: 20px; align-items: flex-end">
+<div style="width: 150px; height: 300px; border-radius: 28px; background: #1C2040; padding: 8px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.7)">
+<div style="width: 100%; height: 100%; border-radius: 21px; background: #F4F6FB; padding: 16px 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 8px; width: 60%; border-radius: 4px; background: #06070D"></div>
+<div style="${p.accentBlock}"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="height: 46px; border-radius: 10px; background: #E2E5EF"></div>
+<div style="height: 46px; border-radius: 10px; background: #E2E5EF"></div>
+</div>
+<div style="height: 8px; width: 80%; border-radius: 4px; background: #CDD1DE"></div>
+<div style="height: 8px; width: 55%; border-radius: 4px; background: #CDD1DE"></div>
+</div>
+</div>
+<div style="width: 130px; height: 260px; border-radius: 26px; background: #1C2040; padding: 7px; transform: translateY(-28px); box-shadow: 0 30px 50px -20px rgba(0,0,0,.7)">
+<div style="width: 100%; height: 100%; border-radius: 20px; background: #F4F6FB; padding: 14px 10px; display: flex; flex-direction: column; gap: 9px">
+<div style="height: 70px; border-radius: 50%; width: 70px; align-self: center; border: 8px solid #E2E5EF; border-top-color: #06070D; border-right-color: #06070D"></div>
+<div style="height: 8px; width: 70%; border-radius: 4px; background: #06070D; align-self: center"></div>
+<div style="height: 32px; border-radius: 8px; background: #E2E5EF"></div>
+<div style="height: 32px; border-radius: 8px; background: #E2E5EF"></div>
+</div>
+</div>
+</div>
+` : `
+<div style="position: relative; width: 86%; border-radius: 14px; background: #F4F6FB; box-shadow: 0 30px 60px -20px rgba(0,0,0,.75); overflow: hidden">
+<div style="height: 28px; background: #1C2040; display: flex; align-items: center; gap: 6px; padding: 0 12px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #4A4F66"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #4A4F66"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #4A4F66"></span>
+</div>
+<div style="display: flex; gap: 12px; padding: 14px; height: 230px">
+<div style="width: 22%; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 10px; border-radius: 4px; background: #06070D; width: 70%"></div>
+<div style="height: 8px; border-radius: 4px; background: #CDD1DE"></div>
+<div style="height: 8px; border-radius: 4px; background: #CDD1DE; width: 80%"></div>
+<div style="height: 8px; border-radius: 4px; background: #CDD1DE; width: 90%"></div>
+<div style="height: 8px; border-radius: 4px; background: #CDD1DE; width: 60%"></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="${p.accentTile}"></div>
+<div style="height: 54px; border-radius: 8px; background: #E2E5EF"></div>
+<div style="height: 54px; border-radius: 8px; background: #E2E5EF"></div>
+</div>
+<div style="flex: 1; border-radius: 8px; background: #E2E5EF; display: flex; align-items: flex-end; gap: 6px; padding: 12px">
+${p.bars.map(b => `<div style="${b.style}"></div>`).join("")}
+</div>
+</div>
+</div>
+</div>
+`)}
+<span class="mono" style="position: absolute; left: 18px; top: 16px; font-size: 11px; letter-spacing: .1em; color: #A3A8BD">${esc(p.coord)}</span>
+${p.image ? "" : `<span class="mono" style="position: absolute; left: 18px; bottom: 14px; font-size: 11px; color: #A3A8BD">[Replace with project cover]</span>`}
+</a>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; justify-content: center; padding: 28px; border-radius: 24px; background: rgba(13,16,34,.82); border: 1px solid rgba(255,255,255,.1)">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span class="mono" style="font-size: 12px; color: #A3A8BD">${esc(p.num)}</span>
+<span class="mono" style="font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(125,211,252,.4); color: #7DD3FC">${esc(p.kind)}</span>
+</div>
+<h3 class="disp" style="margin: 0; font-size: clamp(24px, 2.5vw, 32px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600">${esc(p.title)}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #C9CDDC; text-wrap: pretty">${esc(p.summary)}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+${p.skills.map(s => `<span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.07); color: #DADDE8">${esc(s)}</span>`).join("")}
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px">
+<a class="case-link" href="${p.href}">${esc(p.cta)}</a>
+<span class="arrow" aria-hidden="true" style="color: #C8F25C">→</span>
+</div>
+</div>
+</article></div>`;
+}
+
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var comp, lastFilterKey = null;
+function $(id) { return document.getElementById(id); }
+function sync() {
+  if (!comp) return;
+  var v = comp.renderVals();
+  $('app').className = v.rootClass;
+  $('hud-num').textContent = v.hudNum; $('hud-name').textContent = v.hudName;
+  var mb = $('motion-btn'); mb.textContent = v.motionLabel; mb.setAttribute('aria-pressed', String(v.motionOn)); mb.onclick = v.toggleMotion;
+  document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-nav') === comp.state.active ? 'location' : 'false'); });
+  var tr = $('tab-rec'), tb = $('tab-biz');
+  tr.style.cssText = v.tabRecruiterStyle; tr.setAttribute('aria-pressed', String(v.isRecruiter)); tr.onclick = v.showRecruiter;
+  tb.style.cssText = v.tabBusinessStyle; tb.setAttribute('aria-pressed', String(v.isBusiness)); tb.onclick = v.showBusiness;
+  $('panel-rec').hidden = !v.isRecruiter; $('panel-biz').hidden = !v.isBusiness;
+  var fbox = $('filters'); fbox.innerHTML = '';
+  v.filters.forEach(function (f) {
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'chip';
+    btn.textContent = f.label; btn.style.cssText = f.style; btn.setAttribute('aria-pressed', String(f.active)); btn.onclick = f.pick;
+    fbox.appendChild(btn);
+  });
+  var key = comp.state.filter + ':' + v.projects.length;
+  if (key !== lastFilterKey) { $('car-track').innerHTML = v.projects.map(slideHTML).join(''); lastFilterKey = key; }
+  $('slide-label').textContent = v.slideLabel;
+  var pb = $('prev-btn'), nb = $('next-btn');
+  pb.style.cssText = v.prevStyle; pb.disabled = v.atStart; pb.onclick = v.prevSlide;
+  nb.style.cssText = v.nextStyle; nb.disabled = v.atEnd; nb.onclick = v.nextSlide;
+  $('car-viewport').onpointerdown = v.dragStart;
+  var dbox = $('dots'); dbox.innerHTML = '';
+  v.dots.forEach(function (d) {
+    var btn = document.createElement('button'); btn.type = 'button';
+    btn.setAttribute('aria-label', d.label); btn.setAttribute('aria-current', d.current); btn.onclick = d.go;
+    btn.style.cssText = 'width: 32px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center';
+    var bar = document.createElement('span'); bar.style.cssText = d.bar; btn.appendChild(bar); dbox.appendChild(btn);
+  });
+  $('copy-label').textContent = v.copyLabel; $('copy-btn').onclick = v.copyEmail;
+}
+
+/* ---------- case-study pages (same site, deep-linkable as #case/<slug>) ---------- */
+var SKILL_NOTES = {
+  'heuristic analysis': 'Audited the existing experience against usability heuristics to find the friction first.',
+  'user research': 'Researched users’ goals, needs and pain points before designing anything.',
+  'information architecture': 'Structured content and navigation so every task is easy to find.',
+  'wireframes': 'Mapped layouts and flows in low fidelity to agree on structure quickly.',
+  'prototyping': 'Built clickable prototypes to test ideas early and cheaply.',
+  'ui design': 'Designed the final high-fidelity interface and visual system.',
+  'usability testing': 'Tested with real users and iterated on whatever slowed them down.',
+  'front-end': 'Built the front end so the design shipped exactly as intended.',
+  'analytics': 'Turned raw numbers into metrics and views people can act on.',
+  'power bi': 'Built the reporting in Power BI.',
+  'zoho creator': 'Built the app workflows in Zoho Creator.',
+  'wordpress': 'Built and launched the site in WordPress.'
+};
+function caseHTML(p, idx, list) {
+  var next = list[(idx + 1) % list.length];
+  var n = idx + 1, total = list.length, pad = function (x) { return (x < 10 ? '0' : '') + x; };
+  var cover = p.cover || p.image;
+  var platform = p.device === 'phone' ? 'Mobile app' : 'Web';
+  var steps = (p.skills || []).map(function (s, i) {
+    var note = SKILL_NOTES[String(s).toLowerCase()] || '';
+    return '<li class="case-step" style="display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 18px; background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12)">' +
+      '<span class="mono" style="font-size: 11px; letter-spacing: .12em; color: #C8F25C">' + pad(i + 1) + '</span>' +
+      '<strong class="disp" style="font-size: 18px; font-weight: 600">' + esc(s) + '</strong>' +
+      (note ? '<span style="font-size: 15px; line-height: 1.55; color: #C9CDDC">' + esc(note) + '</span>' : '') + '</li>';
+  }).join('');
+  var gallery = (p.gallery || []).map(function (src, i) {
+    return '<img class="case-shot" src="' + esc(src) + '" alt="' + esc(p.title) + ' — screen ' + (i + 1) + '" loading="lazy" onerror="this.style.display=\'none\'">';
+  }).join('');
+  if (!gallery && p.behance) {
+    var bhUrl = 'https://www.behance.net/gallery/' + encodeURIComponent(p.behance);
+    gallery = '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 28px; border-radius: 18px; background: rgba(13,16,34,.85); border: 1px solid rgba(255,255,255,.12)">' +
+      '<div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px"><strong class="disp" style="font-size: 20px; font-weight: 600">See every screen of this case study</strong>' +
+      '<span style="font-size: 15px; line-height: 1.6; color: #A3A8BD">The full walkthrough — research, wireframes and final UI — is on my Behance. It opens in a new tab, so you can come straight back here.</span></div>' +
+      '<a class="btn btn-primary" href="' + bhUrl + '" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #C8F25C; color: #06070D; text-decoration: none; font-weight: 600; font-size: 16px">View full case study<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div>';
+  }
+  if (!gallery) gallery = '<div style="padding: 40px 28px; border-radius: 18px; border: 1px dashed rgba(255,255,255,.28); color: #A3A8BD; text-align: center">[Add this project’s screens: list image files under <code>gallery</code> for this project in projects.js]</div>';
+  var figma = p.figma ? '<section style="display: flex; flex-direction: column; gap: 16px">' +
+      '<h2 class="disp" style="margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.02em">Explore the detailed flows</h2>' +
+      (p.figmaNote ? '<p style="margin: 0; font-size: 16px; color: #A3A8BD">' + esc(p.figmaNote) + '</p>' : '') +
+      '<div style="position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #0D1022">' +
+      '<iframe title="' + esc(p.title) + ' — Figma flows" src="https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(p.figma) + '" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" loading="lazy" allowfullscreen></iframe></div></section>' : '';
+  return '<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 56px">' +
+    '<div style="position: sticky; top: 0; z-index: 2; margin: 0 -24px; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: rgba(6,7,13,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08)">' +
+      '<button type="button" class="btn btn-ghost" data-case-close style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #EEF0F7; font: inherit; font-weight: 600; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>All work</button>' +
+      '<span class="mono" style="font-size: 12px; letter-spacing: .12em; color: #A3A8BD">MISSION ' + pad(n) + ' / ' + pad(total) + '</span>' +
+      '<a class="btn btn-ghost" href="#case/' + esc(next.slug) + '" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #EEF0F7; text-decoration: none; font-weight: 600; font-size: 15px">Next project<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>' +
+    '</div>' +
+    '<header style="display: flex; flex-direction: column; gap: 18px; max-width: 860px">' +
+      '<span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #7DD3FC">CASE STUDY · ' + esc(String(p.kind || '').toUpperCase()) + '</span>' +
+      '<h1 id="case-title" class="disp" style="margin: 0; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">' + esc(p.title) + '</h1>' +
+      '<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9CDDC">' + esc(p.summary || '') + '</p>' +
+    '</header>' +
+    '<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; overflow: hidden">' +
+      '<div style="background: #0B0D18; padding: 20px 22px"><dt class="mono" style="font-size: 11px; letter-spacing: .12em; color: #A3A8BD">ROLE</dt><dd style="margin: 6px 0 0; font-size: 16px; font-weight: 600">End-to-end product design</dd></div>' +
+      '<div style="background: #0B0D18; padding: 20px 22px"><dt class="mono" style="font-size: 11px; letter-spacing: .12em; color: #A3A8BD">PLATFORM</dt><dd style="margin: 6px 0 0; font-size: 16px; font-weight: 600">' + platform + '</dd></div>' +
+      '<div style="background: #0B0D18; padding: 20px 22px"><dt class="mono" style="font-size: 11px; letter-spacing: .12em; color: #A3A8BD">SCOPE</dt><dd style="margin: 6px 0 0; font-size: 16px; font-weight: 600">' + (p.skills || []).length + ' disciplines, one owner</dd></div>' +
+    '</dl>' +
+    (cover ? '<img class="case-shot" src="' + esc(cover) + '" alt="' + esc(p.title) + ' — cover" onerror="this.style.display=\'none\'">' : '') +
+    (p.story && window.storyHTML ? '<div style="display: flex; flex-direction: column; gap: 40px">' + window.storyHTML(p.story, p.storyBase || '') + '</div>' :
+    '<section style="display: flex; flex-direction: column; gap: 20px"><h2 class="disp" style="margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.02em">What I did</h2>' +
+      '<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px">' + steps + '</ol></section>' +
+    '<section style="display: flex; flex-direction: column; gap: 20px"><h2 class="disp" style="margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.02em">Screens</h2>' + gallery + '</section>') +
+    figma +
+    '<section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 32px; border-radius: 24px; background: #0D1022; border: 1px solid rgba(200,242,92,.35)">' +
+      '<div style="display: flex; flex-direction: column; gap: 6px"><span class="mono" style="font-size: 11px; letter-spacing: .12em; color: #A3A8BD">NEXT MISSION</span><a href="#case/' + esc(next.slug) + '" class="disp" style="font-size: 22px; font-weight: 600; color: #EEF0F7; text-decoration: none">' + esc(next.title) + ' →</a></div>' +
+      '<a class="btn btn-primary" href="mailto:satyampundhir@gmail.com?subject=New%20project%20enquiry" data-lead style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #C8F25C; color: #06070D; text-decoration: none; font-weight: 600; font-size: 16px">Start a project like this</a>' +
+    '</section>' +
+  '</div>';
+}
+
+/* ---------- lead form ---------- */
+var leadLast = null;
+function openLead(src) {
+  var w = document.getElementById('lead'); if (!w) return;
+  leadLast = src || document.activeElement;
+  var intent = src && src.getAttribute && src.getAttribute('data-lead');
+  w.hidden = false; requestAnimationFrame(function () { w.classList.add('open'); });
+  w._prev = window.__caseOpen; window.__caseOpen = true;
+  document.documentElement.style.overflow = 'hidden';
+  setTimeout(function () { var f = w.querySelector('input[name=name]'); if (f) f.focus(); }, 60);
+}
+function closeLead() {
+  var w = document.getElementById('lead'); if (!w || w.hidden) return;
+  w.classList.remove('open');
+  window.__caseOpen = !!w._prev;
+  if (!w._prev) document.documentElement.style.overflow = '';
+  setTimeout(function () { w.hidden = true; }, 300);
+  if (leadLast && leadLast.focus) leadLast.focus({ preventScroll: true });
+}
+function leadMailto(d) {
+  var body = 'Name: ' + d.name + '\nEmail: ' + d.email + (d.company ? '\nCompany: ' + d.company : '') + '\nLooking to: ' + d.intent + (d.budget ? '\nBudget: ' + d.budget : '') + '\n\n' + d.message;
+  return 'mailto:satyampundhir@gmail.com?subject=' + encodeURIComponent('Project brief from ' + d.name) + '&body=' + encodeURIComponent(body);
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-lead]');
+  if (t) { e.preventDefault(); e.stopPropagation(); openLead(t); return; }
+  if (e.target.closest && e.target.closest('[data-lead-close]')) { e.preventDefault(); closeLead(); return; }
+  if (e.target.id === 'lead') closeLead();
+}, true);
+document.addEventListener('keydown', function (e) {
+  var w = document.getElementById('lead');
+  if (!w || w.hidden) return;
+  if (e.key === 'Escape') { e.stopPropagation(); closeLead(); return; }
+  if (e.key === 'Tab') {
+    var f = [].slice.call(w.querySelectorAll('a[href],button,input:not([type=hidden]):not([tabindex="-1"]),select,textarea')).filter(function (x) { return x.offsetParent; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+}, true);
+document.addEventListener('submit', function (e) {
+  var form = e.target;
+  if (!form || form.id !== 'lead-form') return;
+  e.preventDefault();
+  var st = document.getElementById('lead-status'), btn = form.querySelector('[type=submit]');
+  var fd = new FormData(form), d = {};
+  fd.forEach(function (v, k) { d[k] = String(v).trim(); });
+  btn.disabled = true; btn.style.opacity = '.6'; st.style.color = '#A3A8BD'; st.textContent = 'Sending…';
+  var done = function () {
+    form.reset(); btn.disabled = false; btn.style.opacity = '';
+    st.style.color = '#C8F25C'; st.textContent = 'Thanks, ' + (d.name || 'there') + '! Your brief is in. I’ll reply within 24 hours.';
+  };
+  var fallback = function () {
+    btn.disabled = false; btn.style.opacity = '';
+    st.style.color = '#EEF0F7';
+    st.innerHTML = 'Couldn’t send from here. <a href="' + leadMailto(d).replace(/"/g, '&quot;') + '" style="color:#C8F25C">Send it by email instead</a>';
+    location.href = leadMailto(d);
+  };
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() })
+    .then(function (r) { if (r.ok) done(); else fallback(); })
+    .catch(fallback);
+});
+var lastFocus = null;
+function routeCase() {
+  var m = /^#case\/(.+)$/.exec(location.hash);
+  var box = document.getElementById('case');
+  var list = comp ? comp.renderVals().allProjects : [];
+  var idx = m ? list.findIndex(function (p) { return p.slug === decodeURIComponent(m[1]); }) : -1;
+  if (idx < 0) {
+    if (!box.hidden) { hideCase(box); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+    return;
+  }
+  if (box.hidden) lastFocus = document.activeElement;
+  box.classList.remove('closing'); clearTimeout(box._t);
+  box.innerHTML = '<div class="case-body">' + caseHTML(list[idx], idx, list) + '</div>';
+  box.hidden = false; box.scrollTo({ top: 0 }); window.__caseOpen = true;
+  document.documentElement.style.overflow = 'hidden';
+  document.title = list[idx].title + ' — Satyam Pundhir';
+  box.focus({ preventScroll: true });
+}
+function hideCase(box) {
+  window.__caseOpen = false; document.documentElement.style.overflow = '';
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { box.hidden = true; return; }
+  box.classList.add('closing');
+  clearTimeout(box._t);
+  box._t = setTimeout(function () { box.hidden = true; box.classList.remove('closing'); }, 320);
+}
+function closeCase() {
+  var box = document.getElementById('case');
+  hideCase(box);
+  document.title = 'Satyam Pundhir — AI-enabled Product Designer';
+  history.pushState(null, '', location.pathname + location.search + '#work');
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest && e.target.closest('[data-case-close]')) { e.preventDefault(); closeCase(); }
+});
+document.getElementById && window.addEventListener('hashchange', routeCase);
+document.addEventListener('DOMContentLoaded', function () {
+  var cfg = window.SITE || {};
+  if (cfg.resume) document.querySelectorAll('[data-resume]').forEach(function (a) { a.href = cfg.resume; a.target = '_blank'; a.rel = 'noopener'; });
+  if (cfg.portrait) document.querySelectorAll('[data-portrait]').forEach(function (d) { d.innerHTML = '<img src="' + esc(cfg.portrait) + '" alt="Satyam Pundhir" style="width: 100%; height: 100%; object-fit: cover">'; });
+  comp = new Component({ motion: true, audience: 'recruiter' });
+  sync();
+  comp.componentDidMount();
+  document.getElementById('case').addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCase(); });
+  routeCase();
+});
+</script>
+</body>
+</html>
