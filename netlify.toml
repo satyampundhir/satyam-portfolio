@@ -1,0 +1,4 @@
+# Used when the site is deployed from Git. (Drag-and-drop deploys skip the build; the pages are already built.)
+[build]
+  command = "node build-pages.js"
+  publish = "."

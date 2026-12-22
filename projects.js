@@ -41,13 +41,26 @@
 
 window.SITE = {
   resume: "https://3613deef-71d3-4a05-9fbc-6fbc51b77809.filesusr.com/ugd/57d940_d13a6c772c924d71b81ac4bc3368ec27.pdf",   // your resume (or put a PDF in assets/ and use "assets/resume.pdf")
-  portrait: ""   // the hero photo is assets/portrait.webp — replace that file to change it
+  portrait: "",   // the hero photo is assets/portrait.webp — replace that file to change it
+  // Short bio: shown on the homepage and at the foot of every case-study page. Keep it in sync with LinkedIn and your resume.
+  bio: "Satyam Pundhir is a senior product designer based in India with 7+ years of experience designing B2B platforms, healthtech products and data-heavy dashboards. He takes products end to end, from research and UX to UI, design systems and production-ready front-end, and uses AI tools to research, prototype and ship faster. He holds the Google UX Design Professional Certificate.",
+  profiles: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/satyampundhir/" },
+    { label: "Behance", url: "https://www.behance.net/gallery/89657663/Product-Design-portfolio" }
+  ]
 };
 
 window.PROJECTS = [
   {
     slug: "oral-genome",
+    page: "/work/oral-genome/",   // has its own shareable case-study page (built by build-pages.js)
     title: "Oral Genome: Oral-Health Testing Platform",
+    client: "Oral Genome",
+    role: "Senior Product Designer (all design)",
+    year: "2025",
+    shareImage: "assets/share/oral-genome.jpg",
+    seoDescription: "How Satyam Pundhir redesigned Oral Genome's dentist portal and patient app: kit colour detection you can verify, clinical results pages and verified patient contacts. Helped onboard 2 major clients.",
+    intro: "Oral Genome turns a saliva test kit into oral-health biomarker results, used by dentists in a provider portal and by patients in a mobile app. Kit colours were read from raw photos, results looked decorative rather than clinical, and patient contacts were never verified. As Senior Product Designer I owned all design, from the portal and app to the website and pitch deck, and the redesign helped onboard 2 major clients.",
     kind: "Healthtech platform",
     category: "platform",
     device: "desktop",
@@ -299,12 +312,19 @@ window.PROJECTS = [
   },
   {
     slug: "b2b-marketplace",
-    title: "B2B Marketplace & Supply-Chain Automation Platform",
+    page: "/work/glassrun/",
+    title: "glassRUN: B2B Marketplace & Supply-Chain Automation Platform",
+    client: "glassRUN",
+    role: "UX/UI Designer (end to end)",
+    year: "2024",
+    shareImage: "assets/share/glassrun.jpg",
+    seoDescription: "How Satyam Pundhir merged glassRUN's order, yard and delivery apps into one white-label B2B marketplace for web and mobile, used by brands like Heineken, Bisleri, BP and Castrol.",
+    intro: "glassRUN is a suite of order, yard and delivery-management apps for suppliers, distributors, retailers and transporters, white-labelled for brands like Heineken, Bisleri, British Petroleum and Castrol. Its separate apps were inconsistent and leaned on support teams and manual work. I owned the UX/UI end to end: I merged them into one marketplace product for web and mobile, rebranded it, and shipped production-ready front-end through Locofy and a design QA log with the developers.",
     kind: "B2B web platform",
     category: "platform",
     device: "desktop",
     color: "#5B67FF",
-    summary: "An order-management platform for a B2B marketplace and supply chain, designed around three user flows: buyer, seller, and driver & transporter. The detailed flows are in Figma.",
+    summary: "One white-label B2B marketplace for web and mobile, merged from glassRUN's order, yard and delivery apps and used by brands like Heineken, Bisleri, BP and Castrol.",
     skills: ["Heuristic Analysis", "User Research", "Information Architecture", "Wireframes", "Prototyping", "UI Design", "Usability Testing", "Front-End"],
     image: "assets/b2b/hero.webp",
     cover: "assets/b2b/hero.webp",
@@ -854,7 +874,13 @@ window.PROJECTS = [
   },
   {
     slug: "budget-management",
-    title: "Case & Budget Management System",
+    page: "/work/ipdx/",
+    title: "IPdx by Lumenci: Case & Budget Management System",
+    client: "Lumenci (IPdx)",
+    role: "UX/UI Designer, data visualiser & researcher",
+    shareImage: "assets/share/ipdx.jpg",
+    seoDescription: "How Satyam Pundhir redesigned Lumenci's IPdx console so vendors can manage IP cases and expenses, and clients can analyse invoice spend across countries, defendants and vendors.",
+    intro: "IPdx (IPdynamics) is Lumenci's platform for managing intellectual-property cases for law firms and corporate clients. Vendors struggled to submit and manage cases and expenses, and clients couldn't analyse invoice spend across countries, defendants and vendors. As UX/UI designer, data visualiser and researcher, I redesigned the console with separate user, admin and vendor flows and budget dashboards that make spend clear at a glance.",
     kind: "Analytics dashboard",
     category: "dashboard",
     device: "desktop",
